@@ -279,7 +279,7 @@ in the order of L</THE MERGE RULE>.
 
 =back
 
-Returns the contents, as a list of hash references, the flavor C<$name> last.
+Returns a list of HashRefs, the contents, with the flavor C<$name> last.
 
 Dies on a cycle in C<extends>, and as L<read_file|/"read_file($source, $name, $extended_by)"> does.
 
@@ -308,7 +308,7 @@ sub linearize ( $source, $name ) {
 }
 
 # The names of the checks, in the order that they run, which is sorted.
-# @returns the names, as a list
+# @returns a list of strings, the names
 # @example say for $flavor->check_names;
 sub check_names ($self) {
     my @names = sort keys %{ $self->checks };

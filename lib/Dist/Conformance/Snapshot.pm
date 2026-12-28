@@ -66,7 +66,7 @@ sub sha ( $self, $path ) { return $self->paths->{$path} }
 
 # The paths inside C<$directory>, at any depth, relative to it and sorted.
 # @param   directory  Str  the directory, without a trailing C</>
-# @returns the paths, as a list
+# @returns a list of strings, the paths
 # @example my @workflows = $snapshot->under('.github/workflows');
 sub under ( $self, $directory ) {
     my $prefix = "$directory/";

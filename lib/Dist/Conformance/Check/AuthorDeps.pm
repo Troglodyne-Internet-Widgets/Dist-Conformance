@@ -113,7 +113,7 @@ sub config_schema ($) {
 # The authordep lines of the INI text C<$text>, as C<dzil authordeps> reads
 # them, in their order.
 # @param   text  Str  the text of an INI file, such as F<dist.ini>
-# @returns the lines, as a list of hash references with the C<line>, counted
+# @returns a list of HashRefs, the lines, each with the C<line>, counted
 # from 0, the C<module>, the C<version>, which is C<0> when the line has no
 # C<=>, the C<from> and C<to> offsets of the version in the line, which are
 # undef when it has none, and the offset C<after> the name of the module
@@ -135,7 +135,7 @@ sub authordeps_of ($text) {
 # then the modules that only the overrides name, sorted.  A module that the
 # repository has under F<lib/> is left out.
 # @param   snapshot  InstanceOf["Dist::Conformance::Snapshot"]  the repository
-# @returns the authordeps, as a list of hash references with the C<module>, the
+# @returns a list of HashRefs, the authordeps, each with the C<module>, the
 # C<version>, and the C<text> of the line to add for it
 # @throws  when the source has no template, with the message of
 # L<Dist::Conformance::Source/"file(relative)">
@@ -223,7 +223,7 @@ sub with_overrides ( $text, $overrides, $snapshot = undef ) {
 # phrases for a person.
 # @param   have  Str  the text that the repository has
 # @param   want  Str  the text that it must have
-# @returns the phrases, as a list, which is empty when both ask for the same
+# @returns a list of strings, the phrases, which is empty when both ask for the same
 # @example my @differences = authordep_differences( $text, $expected );
 sub authordep_differences ( $have, $want ) {
     my %have = map { $_->{module} => $_->{version} } authordeps_of($have);

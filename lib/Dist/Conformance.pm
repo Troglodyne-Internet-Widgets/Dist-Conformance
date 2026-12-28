@@ -41,7 +41,7 @@ development harness conform to the standards of an organization, and if not,
 can the tool bring it up to date?
 
 The harness is everything around the code that makes working on it safe: the
-agent's instructions in F<CLAUDE.md>, the perlcritic profile and the
+agent's instructions in F<AGENTS.md>, the perlcritic profile and the
 configuration of the other tools, the git hooks that run them, the files that
 the build needs, and the Claude Code settings that load the right plugin.
 

@@ -101,6 +101,7 @@ hardcoded
 hardcodes
 hardcoding
 hashref
+HashRefs
 heredoc
 hostname
 hotplug
@@ -197,6 +198,7 @@ stdin
 stdout
 Str
 Subclasses
+SUBCLASSES
 subdir
 subdirectory
 sublicense

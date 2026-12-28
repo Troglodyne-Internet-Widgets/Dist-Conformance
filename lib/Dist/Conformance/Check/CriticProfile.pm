@@ -251,7 +251,7 @@ L<Config::Tiny> reads them.
 
 =back
 
-Returns the key and the value, as a list, or an empty list for a line that
+Returns a list of two strings, the key and the value, or an empty list for a line that
 sets none, such as a comment.
 
     my ( $key, $value ) = parameter_of("severity = 3\n");
@@ -281,7 +281,7 @@ The other lines stay as they were.
 
 =back
 
-Returns the new lines, as a list.
+Returns a list of strings, the new lines.
 
     my @lines = rewrite( [ "# a comment\n", "max = 3\n" ], { max => 5 } );
 
@@ -360,7 +360,7 @@ How the profile C<$have> differs from C<$want>, as phrases for a person.
 
 =back
 
-Returns the phrases, as a list, which is empty when Perl::Critic reads both
+Returns a list of strings, the phrases, which is empty when Perl::Critic reads both
 the same.
 
     my @differences = differences( profile_of( $text, $file ), profile_of( $expected, $template ) );

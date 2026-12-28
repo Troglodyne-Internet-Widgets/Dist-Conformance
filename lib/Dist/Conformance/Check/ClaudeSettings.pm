@@ -80,7 +80,7 @@ sub settings ( $self, $snapshot ) {
 
 # The plugins of C<plugins> that the settings do not enable, in their order.
 # @param   settings  HashRef  the parsed settings, as L<settings|/"settings(snapshot)"> returns them
-# @returns the names of the plugins, as a list
+# @returns a list of strings, the names of the plugins
 # @example my @disabled = $check->disabled( $check->settings($snapshot) // {} );
 sub disabled ( $self, $settings ) {
     my $enabled  = ref $settings->{enabledPlugins} eq 'HASH' ? $settings->{enabledPlugins} : {};

@@ -288,8 +288,8 @@ sub from_config ( $class, %arguments ) {
 
 # Checks the L<Dist::Conformance::Snapshot> that it is given.  A subclass must
 # implement it.
-# @returns C<($status, $detail)>, as a list: the status is C<pass>, C<fail> or
-# C<info>, and the detail is one line for a person
+# @returns a list of two strings, C<($status, $detail)>: the status is C<pass>,
+# C<fail> or C<info>, and the detail is one line for a person
 # @throws  when the subclass does not implement it
 # @example my ( $status, $detail ) = $check->check($snapshot);
 sub check ( $self, $ ) { die( ref($self) . " does not implement check\n" ) }
@@ -300,8 +300,8 @@ sub check ( $self, $ ) { die( ref($self) . " does not implement check\n" ) }
 # The default is for a check that cannot change anything: when L</check> fails,
 # it records the detail and that there is no automatic fix.
 # @param   update  InstanceOf["Dist::Conformance::Update"]  what records and writes the changes
-# @returns what the subclass chooses, which no caller reads: L<Dist::Conformance/"update(dry_run)">
-# ignores it.  The default returns nothing.
+# @returns nothing.  No caller reads what an override returns:
+# L<Dist::Conformance/"update(dry_run)"> ignores it.
 # @example $check->update($update);
 sub update ( $self, $update ) {
     my ( $status, $detail ) = $self->check( $update->snapshot );
@@ -323,7 +323,7 @@ sub adopt ( $, $ ) { return }
 # The template at C<$path> in the source with the variables filled in, and then
 # the sorted names of the placeholders that no variable fills.
 # @param   path  Str  the path of the template in the source
-# @returns the text, and then the names of the placeholders that are left, as a list
+# @returns a list of strings: the text, and then the names of the placeholders that are left
 # @throws  when the source has no such file, with the message of
 # L<Dist::Conformance::Source/"file(relative)">
 # @example my ( $text, @unfilled ) = $check->template('templates/CLAUDE.md');
@@ -366,7 +366,7 @@ The paths of C<@paths> that the snapshot does not have, in their order.
 
 =back
 
-Returns the missing paths, as a list.
+Returns a list of strings, the missing paths.
 
     my @missing = $check->missing( $snapshot, 'dist.ini', 'Changes' );
 

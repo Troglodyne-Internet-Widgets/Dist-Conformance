@@ -56,7 +56,7 @@ sub config_schema ($) {
 # The required workflows that the snapshot does not have, by their file names,
 # in sorted order.
 # @param   snapshot  InstanceOf["Dist::Conformance::Snapshot"]  the repository
-# @returns the file names, as a list
+# @returns a list of strings, the file names
 # @example my @missing = $check->missing_workflows($snapshot);
 sub missing_workflows ( $self, $snapshot ) {
     my ( $directory, $required ) = @{ $self->config }{qw{directory required}};
