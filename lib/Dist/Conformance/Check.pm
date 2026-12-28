@@ -136,6 +136,11 @@ A distribution has the files that its build needs.
 A text file that the repository owns, such as F<.gitignore>, has each line that
 the flavor names, and the update adds each line that it lacks.
 
+=item L<Dist::Conformance::Check::FileTemplate>
+
+A file that the standard owns whole, such as a F<CLAUDE.md> that imports
+F<AGENTS.md>, is its template, and the update writes it when it is missing.
+
 =item L<Dist::Conformance::Check::DataSchema>
 
 A JSON, YAML or INI file, such as F<.perl-slop.json>, matches a schema.
