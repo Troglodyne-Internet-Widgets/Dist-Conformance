@@ -278,8 +278,8 @@ C<$schema> in C<$data>, and coerces its booleans, in place.
 
 =back
 
-Returns the errors, as a list of strings that each start with the JSON
-pointer of the key, or an empty list.
+Returns a list of strings, the errors, each of which starts with the JSON
+pointer of the key.  The list is empty when the data is valid.
 
     my @errors = Dist::Conformance::Schema::errors( $data, { type => 'object', required => ['name'] } );
 

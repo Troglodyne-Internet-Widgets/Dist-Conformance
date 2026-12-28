@@ -4,7 +4,7 @@ Dist::Conformance - Whether the development harness of a repository conforms to 
 
 # VERSION
 
-version 0.011
+version 0.012
 
 # SYNOPSIS
 
@@ -28,7 +28,7 @@ development harness conform to the standards of an organization, and if not,
 can the tool bring it up to date?
 
 The harness is everything around the code that makes working on it safe: the
-agent's instructions in `CLAUDE.md`, the perlcritic profile and the
+agent's instructions in `AGENTS.md`, the perlcritic profile and the
 configuration of the other tools, the git hooks that run them, the files that
 the build needs, and the Claude Code settings that load the right plugin.
 
@@ -171,9 +171,17 @@ say $_->name for @{ $conformance->checks };
 
 The check `$name` of the flavor, from its merged configuration.
 
-- name - Str - the name of the check in the flavor
-- config - HashRef - its merged configuration, with `module` when the module is not the name
-- variables - HashRef - the values of the placeholders of the templates
+- name
+
+    Str - the name of the check in the flavor
+
+- config
+
+    HashRef - its merged configuration, with `module` when the module is not the name
+
+- variables
+
+    HashRef - the values of the placeholders of the templates
 
 Returns a Dist::Conformance::Check object, the check.
 
@@ -199,7 +207,9 @@ my $skipped = $conformance->skipped;
 
 Runs the update of every check that is not skipped on the checkout, after fetching the standards when the source is git.  A check whose update dies has the error in `manual`, and the other checks still run.
 
-- dry\_run - Bool - optional: when true, writes nothing, and says what it would write
+- dry\_run
+
+    Bool - optional: when true, writes nothing, and says what it would write
 
 Returns ArrayRef, of hash references, one for each check that ran, in order: `check`, the name; `changes`, what it changed or would change, each with an `action` and a `path`; and `manual`, what is left for a person.
 

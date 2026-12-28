@@ -91,7 +91,7 @@ sub config_schema ($) {
 
 # The lines of the INI file C<$text> that set a refused key, in their order.
 # @param   text  Str  the text of the INI file
-# @returns the lines, as a list of hash references with the C<line>, counted from
+# @returns a list of HashRefs, the lines, each with the C<line>, counted from
 # 0, the C<section>, the C<key> and the C<reason>
 # @throws  when the text does not parse, with the message of
 # L<Dist::Conformance::Schema/"parse_ini($text, $where)">
