@@ -22,6 +22,8 @@ arg
 args
 argv
 arrayref
+authordep
+authordeps
 autodetect
 autodetected
 autodetecting
@@ -193,6 +195,7 @@ sshd
 SSL
 stdin
 stdout
+Str
 Subclasses
 subdir
 subdirectory

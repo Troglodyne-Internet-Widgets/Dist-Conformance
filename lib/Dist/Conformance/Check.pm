@@ -131,6 +131,11 @@ The hooks are tracked, match their templates, and are installed.
 
 A distribution has the files that its build needs.
 
+=item L<Dist::Conformance::Check::FileLines>
+
+A text file that the repository owns, such as F<.gitignore>, has each line that
+the flavor names, and the update adds each line that it lacks.
+
 =item L<Dist::Conformance::Check::DataSchema>
 
 A JSON, YAML or INI file, such as F<.perl-slop.json>, matches a schema.
